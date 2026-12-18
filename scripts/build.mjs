@@ -11,7 +11,8 @@ mkdirSync(join(root, 'dist'), { recursive: true });
 copyFileSync(join(root, 'node_modules/mermaid/dist/mermaid.min.js'), join(root, 'dist/mermaid.min.js'));
 
 const mermaidVersion = JSON.parse(readFileSync(join(root, 'node_modules/mermaid/package.json'), 'utf8')).version;
-const common = { bundle: true, sourcemap: true, logLevel: 'info', absWorkingDir: root };
+// Minified so the published .vsix does not ship readable source; source maps stay out of the package (.vscodeignore).
+const common = { bundle: true, minify: true, sourcemap: true, logLevel: 'info', absWorkingDir: root };
 const configs = [
   {
     ...common,
