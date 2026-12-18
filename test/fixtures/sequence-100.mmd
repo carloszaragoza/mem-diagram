@@ -1,0 +1,132 @@
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant G as Gateway
+  participant S as Service
+  participant D as Database
+  C->>G: step 1 does something useful
+  G->>S: step 2 does something useful
+  S->>D: step 3 does something useful
+  D->>S: step 4 does something useful
+  S->>G: step 5 does something useful
+  G->>C: step 6 does something useful
+  Note over G: note at 6
+  C->>G: step 7 does something useful
+  G->>S: step 8 does something useful
+  S->>D: step 9 does something useful
+  D->>S: step 10 does something useful
+  alt branch 10
+  S->>G: step 11 does something useful
+  else other
+  G-->>S: fallback 11
+  end
+  G->>C: step 12 does something useful
+  C->>G: step 13 does something useful
+  G->>S: step 14 does something useful
+  S->>D: step 15 does something useful
+  D->>S: step 16 does something useful
+  Note over D: note at 16
+  S->>G: step 17 does something useful
+  G->>C: step 18 does something useful
+  C->>G: step 19 does something useful
+  G->>S: step 20 does something useful
+  S->>D: step 21 does something useful
+  D->>S: step 22 does something useful
+  S->>G: step 23 does something useful
+  G->>C: step 24 does something useful
+  C->>G: step 25 does something useful
+  G->>S: step 26 does something useful
+  Note over G: note at 26
+  S->>D: step 27 does something useful
+  D->>S: step 28 does something useful
+  S->>G: step 29 does something useful
+  G->>C: step 30 does something useful
+  C->>G: step 31 does something useful
+  G->>S: step 32 does something useful
+  S->>D: step 33 does something useful
+  D->>S: step 34 does something useful
+  S->>G: step 35 does something useful
+  alt branch 35
+  G->>C: step 36 does something useful
+  else other
+  C-->>G: fallback 36
+  end
+  Note over G: note at 36
+  C->>G: step 37 does something useful
+  G->>S: step 38 does something useful
+  S->>D: step 39 does something useful
+  D->>S: step 40 does something useful
+  S->>G: step 41 does something useful
+  G->>C: step 42 does something useful
+  C->>G: step 43 does something useful
+  G->>S: step 44 does something useful
+  S->>D: step 45 does something useful
+  D->>S: step 46 does something useful
+  Note over D: note at 46
+  S->>G: step 47 does something useful
+  G->>C: step 48 does something useful
+  C->>G: step 49 does something useful
+  G->>S: step 50 does something useful
+  S->>D: step 51 does something useful
+  D->>S: step 52 does something useful
+  S->>G: step 53 does something useful
+  G->>C: step 54 does something useful
+  C->>G: step 55 does something useful
+  G->>S: step 56 does something useful
+  Note over G: note at 56
+  S->>D: step 57 does something useful
+  D->>S: step 58 does something useful
+  S->>G: step 59 does something useful
+  G->>C: step 60 does something useful
+  alt branch 60
+  C->>G: step 61 does something useful
+  else other
+  G-->>C: fallback 61
+  end
+  G->>S: step 62 does something useful
+  S->>D: step 63 does something useful
+  D->>S: step 64 does something useful
+  S->>G: step 65 does something useful
+  G->>C: step 66 does something useful
+  Note over G: note at 66
+  C->>G: step 67 does something useful
+  G->>S: step 68 does something useful
+  S->>D: step 69 does something useful
+  D->>S: step 70 does something useful
+  S->>G: step 71 does something useful
+  G->>C: step 72 does something useful
+  C->>G: step 73 does something useful
+  G->>S: step 74 does something useful
+  S->>D: step 75 does something useful
+  D->>S: step 76 does something useful
+  Note over D: note at 76
+  S->>G: step 77 does something useful
+  G->>C: step 78 does something useful
+  C->>G: step 79 does something useful
+  G->>S: step 80 does something useful
+  S->>D: step 81 does something useful
+  D->>S: step 82 does something useful
+  S->>G: step 83 does something useful
+  G->>C: step 84 does something useful
+  C->>G: step 85 does something useful
+  alt branch 85
+  G->>S: step 86 does something useful
+  else other
+  S-->>G: fallback 86
+  end
+  Note over G: note at 86
+  S->>D: step 87 does something useful
+  D->>S: step 88 does something useful
+  S->>G: step 89 does something useful
+  G->>C: step 90 does something useful
+  C->>G: step 91 does something useful
+  G->>S: step 92 does something useful
+  S->>D: step 93 does something useful
+  D->>S: step 94 does something useful
+  S->>G: step 95 does something useful
+  G->>C: step 96 does something useful
+  Note over G: note at 96
+  C->>G: step 97 does something useful
+  G->>S: step 98 does something useful
+  S->>D: step 99 does something useful
+  D->>S: step 100 does something useful

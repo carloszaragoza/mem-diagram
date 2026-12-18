@@ -1,0 +1,14 @@
+**
+!dist/extension.js
+!dist/webview.js
+!dist/mermaid.min.js
+!media/*.svg
+!media/*.png
+!media/*.css
+!syntaxes/**
+!language-configuration.json
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE.md
+!THIRD_PARTY_NOTICES.md

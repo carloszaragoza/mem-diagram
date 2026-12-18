@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Mermaid",
+  "scopeName": "source.mermaid",
+  "patterns": [
+    { "include": "#frontmatter" },
+    { "include": "#directive" },
+    { "include": "#comment" },
+    { "include": "#diagramType" },
+    { "include": "#keywords" },
+    { "include": "#arrows" },
+    { "include": "#strings" },
+    { "include": "#entities" },
+    { "include": "#text" }
+  ],
+  "repository": {
+    "frontmatter": {
+      "begin": "\\A---\\s*$",
+      "end": "^---\\s*$",
+      "name": "meta.embedded.block.frontmatter",
+      "patterns": [{ "include": "source.yaml" }]
+    },
+    "directive": {
+      "match": "%%\\{.*\\}%%",
+      "name": "meta.preprocessor.directive.mermaid"
+    },
+    "comment": {
+      "match": "^\\s*%%.*$",
+      "name": "comment.line.percentage.mermaid"
+    },
+    "diagramType": {
+      "match": "^\\s*(sequenceDiagram|flowchart|graph|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|requirementDiagram|C4Context|sankey-beta|xychart-beta|block-beta|packet-beta|architecture-beta|kanban)\\b(\\s+(TD|TB|BT|RL|LR))?",
+      "captures": {
+        "1": { "name": "keyword.control.diagram.mermaid" },
+        "3": { "name": "constant.language.direction.mermaid" }
+      }
+    },
+    "keywords": {
+      "match": "^\\s*(participant|actor|create|destroy|autonumber|activate|deactivate|note\\s+(?:left of|right of|over)|Note\\s+(?:left of|right of|over)|loop|alt|else|opt|par_over|par|and|critical|option|break|rect|box|end|subgraph|direction|classDef|class|style|linkStyle|click|title|accTitle|accDescr)\\b",
+      "captures": { "1": { "name": "keyword.other.mermaid" } }
+    },
+    "arrows": {
+      "match": "<<-->>|<<->>|-->>|->>|-->|->|--x|-x|--\\)|-\\)|-\\.->|-\\.-|==>|===|---|--o|--x|<-->|~~~",
+      "name": "keyword.operator.arrow.mermaid"
+    },
+    "strings": {
+      "match": "\"[^\"]*\"",
+      "name": "string.quoted.double.mermaid"
+    },
+    "entities": {
+      "match": "#\\w+;|<br\\s*/?>",
+      "name": "constant.character.entity.mermaid"
+    },
+    "text": {
+      "match": "(:)([^\\n]*)$",
+      "captures": {
+        "1": { "name": "punctuation.separator.mermaid" },
+        "2": { "name": "string.unquoted.text.mermaid" }
+      }
+    }
+  }
+}

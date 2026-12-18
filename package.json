@@ -1,0 +1,149 @@
+{
+  "name": "mermaid-diagram-editor",
+  "displayName": "Mermaid Diagram Editor",
+  "description": "Live Mermaid diagram beside the code, with click-to-line, in-place text editing and color editing written back to the source.",
+  "icon": "media/logo.png",
+  "galleryBanner": {
+    "color": "#383839",
+    "theme": "dark"
+  },
+  "version": "0.1.0",
+  "publisher": "carlos-zaragoza",
+  "author": "Carlos Zaragoza",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carloszaragoza/mem-diagram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/carloszaragoza/mem-diagram/issues"
+  },
+  "homepage": "https://github.com/carloszaragoza/mem-diagram#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=22.6"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "sequence diagram",
+    "flowchart"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onWebviewPanel:mermaidDiagram"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the diagram is read-only: editing from the diagram is turned off."
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "mermaid",
+        "aliases": [
+          "Mermaid",
+          "mermaid"
+        ],
+        "extensions": [
+          ".mermaid",
+          ".mmd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mermaid",
+        "scopeName": "source.mermaid",
+        "path": "./syntaxes/mermaid.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mermaidDiagram.openToSide",
+        "title": "Open Diagram to the Side",
+        "category": "Mermaid",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "mermaidDiagram.exportPng",
+        "title": "Export Diagram as PNG",
+        "category": "Mermaid"
+      },
+      {
+        "command": "mermaidDiagram.exportSvg",
+        "title": "Export Diagram as SVG",
+        "category": "Mermaid"
+      },
+      {
+        "command": "mermaidDiagram.showVersion",
+        "title": "Show Version",
+        "category": "Mermaid"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mermaidDiagram.openToSide",
+          "when": "editorLangId == mermaid",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mermaidDiagram.openToSide",
+          "when": "editorLangId == mermaid || editorLangId == markdown"
+        },
+        {
+          "command": "mermaidDiagram.exportPng",
+          "when": "mermaidDiagram.panelActive"
+        },
+        {
+          "command": "mermaidDiagram.exportSvg",
+          "when": "mermaidDiagram.panelActive"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "mermaidDiagram.openToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == mermaid"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --no-warnings --test \"test/unit/*.test.ts\"",
+    "test:e2e": "node --experimental-strip-types --no-warnings --test \"test/e2e/*.test.mjs\"",
+    "test:integration": "node scripts/build.mjs && node test/integration/run.mjs",
+    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:e2e",
+    "package": "npm run build && node scripts/notices.mjs && node -e \"require('fs').mkdirSync('dist-vsix',{recursive:true})\" && vsce package --no-dependencies --out dist-vsix",
+    "test:corpus": "node --experimental-strip-types --no-warnings --test \"test/corpus/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.95.0",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "jsdom": "^26.0.0",
+    "mermaid": "12.4.1",
+    "puppeteer-core": "^25.0.0",
+    "typescript": "^5.8.0",
+    "yaml": "^2.8.0"
+  }
+}

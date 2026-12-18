@@ -1,0 +1,280 @@
+:root {
+  /* Selection and highlight use the corporate blue, like the selection in diagram tools. */
+  --sel: #0070f6;
+  --sel-soft: rgba(0, 112, 246, 0.18);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground, #333);
+  background: var(--vscode-editor-background, #fff);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--vscode-panel-border, #ddd);
+  flex: none;
+  min-height: 26px;
+}
+
+#toolbar button {
+  font: inherit;
+  color: var(--vscode-button-secondaryForeground, inherit);
+  background: var(--vscode-button-secondaryBackground, #eee);
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+#toolbar button:hover {
+  background: var(--vscode-button-secondaryHoverBackground, #ddd);
+}
+
+#toolbar button:focus-visible,
+#viewport:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, #0078d4);
+  outline-offset: -1px;
+}
+
+#toolbar .sep {
+  width: 8px;
+}
+
+#status {
+  margin-left: 8px;
+  color: var(--vscode-descriptionForeground, #666);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#error {
+  flex: none;
+  padding: 6px 10px;
+  color: var(--vscode-errorForeground, #a1260d);
+  background: var(--vscode-inputValidation-errorBackground, #fde7e9);
+  border-bottom: 1px solid var(--vscode-inputValidation-errorBorder, #be1100);
+  white-space: pre-wrap;
+}
+
+#viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: default;
+  /* The diagram keeps its own Mermaid colors on a white sheet, whatever the editor theme. */
+  background: var(--vscode-editor-background, #fff);
+}
+
+#viewport.panning {
+  cursor: grabbing;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: white;
+  box-shadow: 0 0 0 1px var(--vscode-panel-border, #ddd);
+}
+
+#stage svg {
+  display: block;
+}
+
+body.stale #stage {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+
+body.stale #stage * {
+  cursor: not-allowed !important;
+}
+
+[data-dia-key] {
+  cursor: pointer;
+}
+
+[data-dia-role='text'] {
+  cursor: text;
+}
+
+.dia-hover {
+  filter: drop-shadow(0 0 1.5px var(--sel));
+}
+
+.dia-hl {
+  filter: drop-shadow(0 0 2px var(--sel)) drop-shadow(0 0 4px var(--sel-soft));
+}
+
+line.dia-hl,
+path.dia-hl {
+  stroke-width: 3px !important;
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: var(--vscode-editorHoverWidget-foreground, #333);
+  background: var(--vscode-editorHoverWidget-background, #f3f3f3);
+  border: 1px solid var(--vscode-editorHoverWidget-border, #c8c8c8);
+  border-radius: 3px;
+  z-index: 5;
+}
+
+.dia-edit {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+}
+
+#inline-editor {
+  display: block;
+  box-sizing: content-box;
+  field-sizing: content;
+  margin: 0;
+  padding: 2px 6px;
+  overflow: hidden;
+  resize: none;
+  white-space: pre;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--sel);
+  border-radius: 4px;
+  outline: none;
+  box-shadow: none;
+  caret-color: var(--sel);
+}
+
+/* Keep selected text in its own color, so it stays readable. */
+#inline-editor::selection {
+  color: var(--edit-ink, #383839);
+  background: rgba(0, 112, 246, 0.2);
+}
+
+.dia-popup {
+  position: absolute;
+  z-index: 20;
+  min-width: 180px;
+  padding: 4px;
+  color: var(--vscode-menu-foreground, #333);
+  background: var(--vscode-menu-background, #fff);
+  border: 1px solid var(--vscode-menu-border, var(--vscode-widget-border, #c8c8c8));
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.25));
+}
+
+.dia-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.dia-menu button:hover,
+.dia-menu button:focus {
+  color: var(--vscode-menu-selectionForeground, inherit);
+  background: var(--vscode-menu-selectionBackground, #e8e8e8);
+  outline: none;
+}
+
+.dia-popup-title {
+  font-weight: 600;
+  padding: 4px 4px 6px;
+}
+
+.dia-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 22px);
+  gap: 4px;
+  padding: 0 4px 6px;
+}
+
+.dia-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.dia-swatch.selected,
+.dia-swatch:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #0078d4);
+  outline-offset: 1px;
+}
+
+.dia-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px;
+}
+
+.dia-row input[type='color'] {
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.dia-hex {
+  width: 80px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  color: var(--vscode-input-foreground, #000);
+  background: var(--vscode-input-background, #fff);
+  border: 1px solid var(--vscode-input-border, #ccc);
+  padding: 2px 4px;
+}
+
+.dia-note {
+  max-width: 220px;
+  padding: 4px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #666);
+}
+
+.dia-actions {
+  justify-content: flex-end;
+}
+
+.dia-actions button {
+  font: inherit;
+  padding: 3px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--vscode-button-secondaryForeground, inherit);
+  background: var(--vscode-button-secondaryBackground, #eee);
+}
+
+.dia-actions .dia-apply {
+  color: var(--vscode-button-foreground, #fff);
+  background: var(--vscode-button-background, #0078d4);
+}

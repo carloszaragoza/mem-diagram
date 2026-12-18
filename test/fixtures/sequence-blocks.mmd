@@ -1,0 +1,49 @@
+---
+title: Blocks and styles
+---
+sequenceDiagram
+  autonumber
+  box rgb(240,240,255) Front
+    participant U as User
+    participant W as Web app
+  end
+  participant API
+  U->>W: Open page
+  rect rgb(255, 230, 230)
+    W->>+API: GET /items #59; page 1
+    rect rgb(230, 255, 230)
+      API-->>-W: 200 OK<br/>items
+    end
+  end
+  Note right of API: cached for 30 s
+  alt found
+    W->>U: Show list
+  else empty
+    W->>U: Show empty state
+  else error
+    W-xU: Show error
+  end
+  par load avatar
+    W->>API: GET /me
+  and load settings
+    W->>API: GET /settings
+  end
+  critical write
+    W->>API: POST /items
+  option timeout
+    W->>U: Retry later
+  end
+  break no network
+    W->>U: Offline
+  end
+  activate U
+  loop every minute
+    W->>API: poll; API-->>W: changes
+  end
+  deactivate U
+  autonumber 100 10
+  U->>W: Close
+  rect rgb(230, 230, 255)
+    W->>API: logout
+  end
+  Note over U,W: done

@@ -1,0 +1,10 @@
+flowchart TD
+  A[Start] -->|yes| B(Do it)
+  A --> B
+  B --> C{Decide} & D
+  subgraph S1 [Group one]
+    C -- label text --> E((End))
+  end
+  D:::warn -.-> E; E ==> F>flag]
+  F --- G[["Sub (routine)"]]
+  classDef warn fill:#f96
